@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Smart Vehicle Service Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="public-view" id="public-view">
+      <header class="public-header">
+        <button class="public-brand" type="button" data-route="home" aria-label="Smart Service home">
+          <span class="public-brand-icon" aria-hidden="true">🚗</span>
+          <span>Smart Service</span>
+        </button>
+        <nav class="public-nav" aria-label="Public navigation">
+          <button type="button" data-route="login">Login</button>
+          <button type="button" data-route="signup">Sign Up</button>
+          <button type="button" data-route="admin">Admin</button>
+        </nav>
+      </header>
+
+      <main id="home-view" class="route-view">
+        <section class="hero-section">
+          <div class="hero-content">
+            <h1><span aria-hidden="true">🔧</span> Smart Vehicle Service</h1>
+            <p>Your One-Stop Solution for Vehicle Maintenance &amp; Service Management</p>
+            <div class="hero-actions">
+              <button class="public-button public-button-primary" type="button" data-route="signup">Get Started</button>
+              <button class="public-button public-button-outline" type="button" data-route="login">Sign In</button>
+            </div>
+          </div>
+        </section>
+        <section class="benefits-section">
+          <h2>Why Choose Us?</h2>
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">📱</div>
+              <h3>Easy to Use</h3>
+              <p>Simple and intuitive interface for managing your vehicles and bookings</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">⏰</div>
+              <h3>Quick Booking</h3>
+              <p>Book service appointments in just a few clicks</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">📊</div>
+              <h3>Track Everything</h3>
+              <p>Monitor all your vehicle maintenance history and bookings</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <main id="login-view" class="route-view auth-route hidden">
+        <section class="auth-card">
+          <div class="auth-lock" aria-hidden="true">🔐</div>
+          <h1>Welcome Back</h1>
+          <p class="auth-subtitle">Sign in to your Smart Service account</p>
+          <form class="auth-form" id="login-form">
+            <label>Email Address<input type="email" required placeholder="your@email.com"></label>
+            <label>Password<input type="password" required placeholder="Enter your password"></label>
+            <div class="auth-row"><label class="remember"><input type="checkbox"> Remember me</label><button type="button" class="auth-link">Forgot password?</button></div>
+            <p class="auth-error hidden" id="login-error" role="alert"></p>
+            <button class="auth-submit" type="submit">Sign In</button>
+          </form>
+          <p class="auth-footer">Don't have an account? <button type="button" data-route="signup">Create one here</button></p>
+        </section>
+      </main>
+
+      <main id="signup-view" class="route-view auth-route hidden">
+        <section class="auth-card signup-card">
+          <div class="auth-sparkles" aria-hidden="true">✨</div>
+          <h1>Create Account</h1>
+          <p class="auth-subtitle">Join Smart Service today and manage your vehicles</p>
+          <form class="auth-form" id="signup-form">
+            <label>Full Name<input type="text" required placeholder="Amit Kumar"></label>
+            <label>Email Address<input type="email" required placeholder="your@email.com"></label>
+            <label>Password<input type="password" required minlength="6" placeholder="Create a strong password"></label>
+            <p class="password-tip"><span aria-hidden="true">🔐</span> Use at least 6 characters for security</p>
+            <p class="terms">By creating an account, you agree to our <button type="button">Terms of Service</button> and <button type="button">Privacy Policy</button></p>
+            <button class="auth-submit" type="submit">Create Account</button>
+          </form>
+          <p class="auth-footer">Already have an account? <button type="button" data-route="login">Sign in here</button></p>
+        </section>
+      </main>
+    </div>
+
+    <div class="app-shell hidden" id="admin-view">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Pitlane home" data-view="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 15.5 6.1 9a2 2 0 0 1 1.9-1.4h8A2 2 0 0 1 17.9 9l2.1 6.5v3h-2v-2H6v2H4v-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 13h10M8 16h.01M16 16h.01M8 10.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-copy"><strong>pitlane</strong><small>SERVICE DESK</small></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <button class="nav-item active" type="button" data-view="overview">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-view="jobs">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h8M8 9.5h8M8 13.5h5M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Service jobs</span><span class="nav-count" id="jobs-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="vehicles">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 11 1.5-4.2A2 2 0 0 1 8.4 5.5h7.2a2 2 0 0 1 1.9 1.3L19 11M4 11h16v7H4v-7ZM7 18v1.5M17 18v1.5M7.5 14.5h.01M16.5 14.5h.01M4 13H2.5M21.5 13H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Vehicles</span>
+          </button>
+          <button class="nav-item" type="button" data-view="customers">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Customers</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="help-card">
+          <div class="help-icon" aria-hidden="true">?</div>
+          <strong>Need a hand?</strong>
+          <p>Your service desk, made simple.</p>
+          <button type="button" class="help-link" id="help-button">Quick guide <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="profile">
+          <div class="avatar avatar-dark">RS</div>
+          <div class="profile-info"><strong>Rahul Sharma</strong><span>Workshop Manager</span></div>
+          <button class="profile-more" type="button" aria-label="Profile options">···</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <button type="button" class="admin-back-button" data-route="home">← Back to Home</button>
+            <button type="button" class="admin-logout-button" data-route="home">Logout</button>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="global-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search jobs, vehicles, or customers">
+              <kbd>⌘ K</kbd>
+            </label>
+            <button type="button" class="icon-button notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 8.5h17C20.5 16 18 16 18 9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow" id="today-label">MONDAY, JUNE 16, 2025</div>
+              <h1 id="page-title">Namaste, Rahul <span class="wave" aria-hidden="true">✦</span></h1>
+              <p id="page-subtitle">Here’s what’s happening at your workshop today.</p>
+            </div>
+            <button class="button button-primary" type="button" id="new-job-button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              New service job
+            </button>
+          </section>
+
+          <section class="stats-grid" aria-label="Workshop summary">
+            <article class="stat-card">
+              <div class="stat-top"><span>Active jobs</span><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h8M8 9.5h8M8 13.5h5M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="stat-value" id="open-jobs-value">0</div>
+              <div class="stat-foot"><span class="dot dot-purple"></span><span id="open-jobs-note">Jobs in progress</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Awaiting parts</span><span class="stat-icon icon-amber"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 21 20H3l9-16.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+              <div class="stat-value" id="parts-value">0</div>
+              <div class="stat-foot"><span class="dot dot-amber"></span><span>Need attention</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Ready for pickup</span><span class="stat-icon icon-green"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+              <div class="stat-value" id="ready-value">0</div>
+              <div class="stat-foot"><span class="dot dot-green"></span><span>Customers to notify</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Completed value</span><span class="stat-icon icon-blue rupee-icon" aria-label="Indian rupees">₹</span></div>
+              <div class="stat-value" id="revenue-value">₹0</div>
+              <div class="stat-foot"><span class="dot dot-blue"></span><span>From completed jobs</span></div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid" id="overview-layout">
+            <article class="panel jobs-panel">
+              <div class="panel-heading">
+                <div><h2 id="table-heading">Recent service jobs</h2><p id="table-subheading">Keep track of your workshop floor.</p></div>
+                <button class="text-button" type="button" data-view="jobs">View all jobs <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="table-toolbar">
+                <label class="table-search">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <input id="table-search" type="search" placeholder="Search jobs..." autocomplete="off" aria-label="Filter current table">
+                </label>
+                <label class="filter-select"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="all">All statuses</option><option>In progress</option><option>Awaiting parts</option><option>Ready for pickup</option><option>Completed</option></select></label>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead id="table-head"></thead>
+                  <tbody id="table-body"></tbody>
+                </table>
+                <div class="empty-state hidden" id="empty-state"><span class="empty-icon">⌕</span><strong>No matching records</strong><p>Try a different search or add a new service job.</p></div>
+              </div>
+              <div class="table-footer"><span id="table-result-count">Showing 0 records</span><span class="table-footer-note"><span class="live-dot"></span> Updated just now</span></div>
+            </article>
+
+            <aside class="panel schedule-panel" id="schedule-panel">
+              <div class="panel-heading">
+                <div><h2>Today’s schedule</h2><p id="schedule-date">Your upcoming drop-offs.</p></div>
+                <button class="icon-button subtle-button" type="button" aria-label="More schedule options">···</button>
+              </div>
+              <div class="schedule-list" id="schedule-list"></div>
+              <button class="schedule-add" type="button" id="schedule-add-button"><span>+</span> Add a service job</button>
+              <div class="schedule-note"><span class="note-icon">i</span><span>Tip: Keep customer contact details up to date to send service updates faster.</span></div>
+            </aside>
+          </section>
+          <footer class="page-footer"><span>© 2026 Pitlane Service Desk</span><span>Built for a smoother workshop day.</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="job-modal" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-heading"><div><div class="eyebrow">WORKSHOP INTAKE</div><h2 id="modal-title">Create service job</h2><p>Add a vehicle and service details to your workshop queue.</p></div><button class="modal-close" type="button" id="close-modal" aria-label="Close dialog">×</button></div>
+        <form id="job-form">
+          <div class="form-grid">
+            <label class="form-field"><span>Customer name <b>*</b></span><input name="customer" required maxlength="70" placeholder="e.g. Aarav Sharma"></label>
+            <label class="form-field"><span>Phone number <b>*</b></span><input name="phone" type="tel" required maxlength="24" placeholder="+91 98765 43210"></label>
+            <label class="form-field"><span>Vehicle <b>*</b></span><input name="vehicle" required maxlength="70" placeholder="e.g. 2022 Maruti Suzuki Baleno"></label>
+            <label class="form-field"><span>License plate <b>*</b></span><input name="plate" required maxlength="15" placeholder="e.g. MH 12 AB 1234"></label>
+            <label class="form-field"><span>Service type <b>*</b></span><select name="service" required><option value="">Select a service</option><option>Oil change</option><option>Brake inspection</option><option>Engine diagnostics</option><option>Tire replacement</option><option>General maintenance</option><option>Other repair</option></select></label>
+            <label class="form-field"><span>Drop-off date <b>*</b></span><input name="date" type="date" required></label>
+            <label class="form-field form-field-wide"><span>Customer concern</span><textarea name="notes" rows="3" maxlength="220" placeholder="Describe the issue or work requested..."></textarea></label>
+            <label class="form-field"><span>Estimated cost (₹)</span><input name="amount" type="number" min="0" max="999999" step="0.01" placeholder="0.00"></label>
+            <label class="form-field"><span>Job status</span><select name="status"><option>In progress</option><option>Awaiting parts</option><option>Ready for pickup</option><option>Completed</option></select></label>
+          </div>
+          <div class="form-error hidden" id="form-error" role="alert"></div>
+          <div class="modal-actions"><button class="button button-quiet" type="button" id="cancel-modal">Cancel</button><button class="button button-primary" type="submit"><span>Save service job</span><span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
